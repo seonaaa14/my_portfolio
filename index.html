@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seonha | Developer Portfolio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- macOS 상단 메뉴바 -->
+    <header class="top-bar">
+
+        <div class="top-bar-left">
+            <span class="apple-logo">●</span>
+            <strong>Seonha's Mac</strong>
+            <span class="top-bar-label">Portfolio</span>
+        </div>
+
+        <div class="top-bar-right">
+            <button id="theme-toggle">🌙 다크모드</button>
+            <button id="menu-toggle" aria-label="메뉴 열기">☰</button>
+        </div>
+
+    </header>
+
+
+    <!-- VS Code 개발 환경 -->
+    <div class="ide-window">
+
+        <!-- 창 제목 표시줄 -->
+        <div class="window-titlebar">
+
+            <div class="window-controls">
+                <span class="control red"></span>
+                <span class="control yellow"></span>
+                <span class="control green"></span>
+            </div>
+
+            <div class="window-title">
+                Seonha-portfolio — Visual Studio Code
+            </div>
+
+        </div>
+
+
+        <div class="ide-content">
+
+            <!-- 왼쪽 탐색 영역 -->
+            <aside class="sidebar">
+
+                <div class="sidebar-heading">
+                    EXPLORER
+                </div>
+
+                <div class="folder-name">
+                    ▾ SEONHA-PORTFOLIO
+                </div>
+
+                <nav id="main-nav">
+
+                    <a href="#Hi">
+                        <span>⌂</span> welcome.html
+                    </a>
+
+                    <a href="#about">
+                        <span>◈</span> about.js
+                    </a>
+
+                    <a href="#skills">
+                        <span>◇</span> skills.json
+                    </a>
+
+                    <a href="#projects">
+                        <span>▣</span> projects.js
+                    </a>
+
+                    <a href="#contact">
+                        <span>✉</span> contact.html
+                    </a>
+
+                </nav>
+
+            </aside>
+
+
+            <!-- 메인 에디터 영역 -->
+            <div class="editor-area">
+
+                <!-- 파일 탭 -->
+                <div class="editor-tabs">
+
+                    <div class="editor-tab active">
+                        <span>◈</span> welcome.html
+                    </div>
+
+                </div>
+
+
+                <!-- 실제 포트폴리오 내용 -->
+                <main class="editor-main">
+
+                    <!-- Hero -->
+                    <section id="Hi" class="hero-section">
+
+                        <p class="code-comment">
+                            &lt;!-- Welcome to my portfolio --&gt;
+                        </p>
+
+                        <p class="hero-label">
+                            HELLO, WORLD! 👋
+                        </p>
+
+                        <h1>
+                            Hello, I'm <span>Seonha.</span>
+                        </h1>
+
+                        <h2>
+                            Aspiring Developer.
+                        </h2>
+
+                        <p class="hero-description">
+                            컴퓨터공학을 전공하고 임베디드 SW를 복수전공하며
+                            소프트웨어와 하드웨어 분야를 함께 공부하고 있습니다.
+
+                        </p>
+
+                        <a href="#projects" class="hero-button">
+                            Explore My Projects ↗
+                        </a>
+
+                    </section>
+
+
+                    <!-- About -->
+                    <section id="about">
+
+                        <p class="section-label">01 / ABOUT ME</p>
+
+                        <h2>About Me</h2>
+
+                        <div class="about-card">
+                            <div class="profile-icon">👩🏻‍💻</div>
+
+                            <div>
+                                <h3>Hello, I'm Seonha!</h3>
+                                <p>
+                                    - 전공: 컴퓨터공학<br>
+                                    - 복수전공: 임베디드 SW<br>
+                                    - 관심 분야: 소프트웨어 개발, 하드웨어, 임베디드 시스템<br>
+                                    - 학습 목표: 소프트웨어와 하드웨어의 연결을 이해하고 직접 구현하는 역량 키우기
+                                </p>
+                            </div>
+                        </div>
+
+                    </section>
+
+
+                    <!-- Skills -->
+                    <section id="skills">
+
+                        <p class="section-label">02 / TECH STACK</p>
+
+                        <h2>My Skills</h2>
+
+                        <div class="skill-list">
+                            <span class="skill-item">HTML</span>
+                            <span class="skill-item">CSS</span>
+                            <span class="skill-item">JavaScript</span>
+                            <span class="skill-item">C Language</span>
+                        </div>
+
+                    </section>
+
+
+                    <!-- Projects -->
+                    <section id="projects">
+
+                        <p class="section-label">03 / MY WORKS</p>
+
+                        <h2>Selected Projects</h2>
+
+                        <div class="project-grid">
+
+                            <article class="project-card">
+                                <div class="project-preview">
+                                    <img src="images/phishing-guard.png" alt="피싱가드 실행 화면">
+                                </div>
+                                <h3>PHISHING GUARD</h3>
+                                <p>실제 스미싱 의심 문자를 체험하고 사용자의 행동에 따라 발생할 수 있는 상황을 경험할 수 있는 스미싱 시뮬레이터 프로그램입니다.</p>
+                                <p class="project-tech">
+                                    HTML · CSS · JavaScript
+                                </p>
+                            </article>
+
+                            <article class="project-card">
+                                <div class="project-preview">
+                                    <img src="images/code-pixel.png" alt="CODE PIXEL 게임 실행 화면">
+                                </div>
+                                <h3>CODE PIXEL</h3>
+                                <p>C언어 코드의 실행 결과를 예측하고 정답을 맞히는 콘솔 기반 퀴즈 게임입니다. 기초 문법을 활용한 C언어 문제를 게임 형식으로 풀 수 있습니다.</p>
+                                <p class="project-tech">
+                                    C Language
+                                </p>
+                            </article>
+
+                        </div>
+
+
+                        <!-- GitHub API -->
+                        <div class="github-section">
+
+                            <h2>GitHub Repositories</h2>
+
+                            <p id="github-status">
+                                프로젝트를 불러오는 중...
+                            </p>
+
+                            <div id="github-projects" class="project-grid"></div>
+
+                            <button id="github-retry">
+                                다시 불러오기
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Contact -->
+                    <section id="contact">
+
+                        <p class="section-label">04 / GET IN TOUCH</p>
+
+                        <h2>Contact Me</h2>
+
+                        <p>궁금한 점이나 전하고 싶은 메시지를 남겨주세요.</p>
+
+                        <form id="contact-form">
+
+                            <label for="name">이름</label>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="이름을 입력하세요"
+                                required
+                            >
+
+                            <label for="email">이메일</label>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="이메일을 입력하세요"
+                                required
+                            >
+
+                            <label for="message">메시지</label>
+                            <textarea
+                                id="message"
+                                placeholder="메시지를 입력하세요"
+                                required
+                            ></textarea>
+
+                            <button type="submit">
+                                메시지 보내기 ↗
+                            </button>
+
+                        </form>
+
+                        <p id="form-status"></p>
+
+                    </section>
+
+                </main>
+
+
+                <!-- 하단 상태 표시줄 -->
+                <div class="status-bar">
+                    <span>● Ready</span>
+                    <span>HTML · CSS · JavaScript</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>Designed & Built by Seonha</p>
+        <p>© 2026 Seonha's Portfolio</p>
+    </footer>
+
+
+    <!-- 맨 위로 이동 -->
+    <button id="scroll-top" aria-label="맨 위로 이동">
+        ↑
+    </button>
+
+</body>
+</html>
