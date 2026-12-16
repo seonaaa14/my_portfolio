@@ -50,3 +50,14 @@ my_portfolio/
 ## 📌 개발 목적
 
 웹 개발의 기초인 HTML, CSS, JavaScript를 직접 활용하여 사용자 이벤트에 따른 화면 변화와 API 연동 과정을 이해하고, 반응형 웹 포트폴리오를 구현하는 것을 목표로 제작했습니다.
+
+## 📸 실행 화면
+
+### 데스크톱 화면
+![Desktop](images/desktop.png)
+
+### 모바일 화면
+![Mobile](images/mobile.png)
+
+### 다크 모드
+![Dark Mode](images/dark-mode.png)
