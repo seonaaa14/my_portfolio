@@ -19,14 +19,9 @@ const STATE = {
     theme: localStorage.getItem("theme") === "dark" ? "dark" : "light"
 };
 
-// =====================================
-// 2. 모바일 메뉴
-// =====================================
-
-// 모바일 메뉴 열기 / 닫기
-menuToggle.addEventListener("click", () => {
-    STATE.isMenuOpen = !STATE.isMenuOpen;
-
+/* 상태에 따라 화면 갱신 */
+function renderUI() {
+    // 모바일 메뉴 화면 갱신
     sidebar.classList.toggle("active", STATE.isMenuOpen);
 
     menuToggle.setAttribute("aria-expanded", STATE.isMenuOpen);
@@ -34,6 +29,30 @@ menuToggle.addEventListener("click", () => {
         "aria-label",
         STATE.isMenuOpen ? "메뉴 닫기" : "메뉴 열기"
     );
+
+    // 테마 화면 갱신
+    document.documentElement.classList.toggle(
+        "dark-mode",
+        STATE.theme === "dark"
+    );
+
+    updateThemeButton();
+}
+
+// =====================================
+// 2. 모바일 메뉴
+// =====================================
+
+// 모바일 메뉴 이벤트 위임
+header.addEventListener("click", (event) => {
+    if (event.target.closest("#menu-toggle")) {
+
+        // 상태 변경
+        STATE.isMenuOpen = !STATE.isMenuOpen;
+
+        // 변경된 상태를 화면에 반영
+        renderUI();
+    }
 });
 
 
@@ -80,17 +99,17 @@ updateThemeButton();
 
 // 다크모드 버튼 클릭
 themeToggle.addEventListener("click", () => {
+
+    // 상태 변경
     STATE.theme = STATE.theme === "dark" ? "light" : "dark";
 
-    document.documentElement.classList.toggle(
-        "dark-mode",
-        STATE.theme === "dark"
-    );
-
+    // 변경된 상태 저장
     localStorage.setItem("theme", STATE.theme);
 
-    updateThemeButton();
+    // 변경된 상태를 화면에 반영
+    renderUI();
 });
+
 
 
 // =====================================
@@ -367,3 +386,5 @@ githubRetry.addEventListener("click", () => {
 
 // 페이지가 열리면 자동 실행
 loadGitHubProjects();
+// 초기 화면 상태 적용
+renderUI();

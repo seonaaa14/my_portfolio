@@ -51,11 +51,11 @@ html {
 
 body {
     margin: 0;
-    padding: 0 35px;
+    padding: 0 10px;
     min-height: 100vh;
+    overflow-x: hidden;
 
     font-family: var(--font-main);
-
     color: var(--text);
     background: var(--background);
 
@@ -70,25 +70,39 @@ textarea {
 
 
 /* =====================================
-   2. macOS 상단 메뉴바
+   2. 상단 메뉴바
 ===================================== */
 
 .top-bar {
     max-width: 1400px;
     margin: 0 auto;
-    height: 65px;
+    height: 60px;
 
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
 
-    /* 스크롤해도 상단에 고정 */
     position: sticky;
     top: 0;
     z-index: 1100;
 
     background: var(--background);
     transition: background-color 0.3s;
+}
+
+.top-bar-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-bar-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
 }
 
 .apple-logo {
@@ -110,8 +124,8 @@ textarea {
     border: none;
     background: var(--window);
     color: var(--text);
-    padding: 9px 14px;
-    border-radius: 10px;
+    padding: 6px 9px;
+    border-radius: 7px;
     cursor: pointer;
     transition: 0.2s;
 }
@@ -121,8 +135,22 @@ textarea {
     background: var(--accent-light);
 }
 
+#theme-toggle {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
 #menu-toggle {
-    display: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    font-size: 17px;
+    line-height: 1;
 }
 
 
@@ -132,16 +160,14 @@ textarea {
 
 .ide-window {
     max-width: 1400px;
-    min-height: 850px;
-    margin: 0 auto 50px;
+    min-height: auto;
+    margin: 0 auto 30px;
 
     background: var(--window);
     border: 1px solid var(--border);
     border-radius: 15px;
 
-    /* sticky 사이드바 동작을 방해하지 않도록 변경 */
     overflow: clip;
-
     box-shadow: var(--card-shadow);
 }
 
@@ -184,7 +210,7 @@ textarea {
 
 .window-title {
     color: var(--sub-text);
-    font-size: 12px;
+    font-size: 10px;
 }
 
 
@@ -193,30 +219,40 @@ textarea {
 ===================================== */
 
 .ide-content {
-    display: flex;
-    min-height: 805px;
+    display: block;
+    min-height: auto;
+    position: relative;
 }
 
+/* 모바일 사이드바 */
 .sidebar {
-    width: 230px;
-    flex-shrink: 0;
+    display: none;
+
+    position: fixed;
+    z-index: 1200;
+
+    top: 70px;
+    left: 10px;
+    bottom: 15px;
+
+    width: 240px;
+    height: auto;
 
     background: var(--sidebar);
     color: var(--sidebar-text);
 
     padding: 25px 15px;
 
-    /* PC 스크롤 고정 */
-    position: sticky;
-    top: 75px;
-    align-self: flex-start;
-
-    /* 기존처럼 길게 유지 */
-    min-height: 805px;
-
-    /* 내부 스크롤 없이 전체 높이 유지 */
+    min-height: 0;
     max-height: none;
-    overflow: visible;
+    overflow-y: auto;
+
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar.active {
+    display: block;
 }
 
 .sidebar-heading {
@@ -258,7 +294,6 @@ textarea {
     background: #38394a;
 }
 
-/* 선택된 파일 강조 */
 .sidebar nav a.active {
     background: #38394a;
     border-left: 3px solid #a99aff;
@@ -305,11 +340,11 @@ textarea {
 
 .editor-main {
     flex: 1;
-    padding: 0 65px;
+    padding: 0 22px;
 }
 
 .editor-main section {
-    padding: 85px 0;
+    padding: 60px 0;
     border-bottom: 1px solid var(--border);
     scroll-margin-top: 20px;
 }
@@ -327,7 +362,7 @@ textarea {
 }
 
 .editor-main h2 {
-    font-size: 32px;
+    font-size: 26px;
     margin: 15px 0 30px;
 }
 
@@ -343,14 +378,14 @@ textarea {
 ===================================== */
 
 .hero-section {
-    min-height: 550px;
+    min-height: 420px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
 .hero-section h1 {
-    font-size: clamp(40px, 6vw, 65px);
+    font-size: 40px;
     letter-spacing: -2px;
     margin: 20px 0 5px;
 }
@@ -360,7 +395,7 @@ textarea {
 }
 
 .hero-section h2 {
-    font-size: 28px;
+    font-size: 22px;
     color: var(--sub-text);
     margin: 10px 0 20px;
 }
@@ -401,14 +436,15 @@ textarea {
 
 .about-card {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    flex-direction: column;
     gap: 25px;
 
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 15px;
 
-    padding: 30px;
+    padding: 22px;
 }
 
 .profile-icon {
@@ -470,7 +506,7 @@ textarea {
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
 }
 
@@ -657,7 +693,9 @@ footer {
     padding: 15px 0 35px;
 
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
 
     color: var(--sub-text);
     font-size: 12px;
@@ -709,179 +747,128 @@ footer {
     transform: translateY(0);
 }
 
-/* =====================================
-   태블릿 반응형
-===================================== */
-
-@media (max-width: 1024px) {
-
-    .editor-main {
-        padding: 0 35px;
-    }
-
-    .sidebar {
-        width: 200px;
-    }
-
-}
 
 /* =====================================
-   15. 모바일 반응형
+   15. 태블릿 화면 (769px 이상)
 ===================================== */
 
-@media (max-width: 900px) {
+@media (min-width: 769px) {
 
     body {
         padding: 0 15px;
     }
 
+    .top-bar {
+        height: 65px;
+        flex-direction: row;
+    }
+
+    #theme-toggle {
+        padding: 9px 14px;
+        font-size: inherit;
+        border-radius: 10px;
+    }
+
+    #menu-toggle {
+        display: none;
+    }
+
+    .ide-window {
+        min-height: 850px;
+        margin-bottom: 50px;
+    }
+
+    .window-title {
+        font-size: 12px;
+    }
+
+    .ide-content {
+        display: flex;
+        min-height: 805px;
+    }
+
     .sidebar {
+        display: block;
+        position: sticky;
+        top: 75px;
+        bottom: auto;
+
         width: 190px;
+        flex-shrink: 0;
+
+        min-height: 805px;
+        max-height: none;
+        overflow: visible;
+
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .editor-main {
         padding: 0 35px;
     }
 
-}
-
-@media (max-width: 768px) {
-
-    body {
-    padding: 0 10px;
-    overflow-x: hidden;
-}
-
-   /* 상단 메뉴바 */
-.top-bar {
-    height: 60px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-
-/* 왼쪽 로고 영역 */
-.top-bar-left {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-}
-
-/* 오른쪽 버튼 영역 */
-.top-bar-right {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-}
-
-/* 다크모드 버튼 */
-#theme-toggle {
-    padding: 6px 9px;
-    font-size: 11px;
-    border-radius: 7px;
-    white-space: nowrap;
-}
-
-/* 햄버거 버튼 */
-#menu-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 32px;
-    height: 32px;
-    padding: 0;
-
-    font-size: 17px;
-    line-height: 1;
-    border-radius: 7px;
-}
-
-    .ide-window {
-        min-height: auto;
-        margin-bottom: 30px;
-    }
-
-    .window-title {
-        font-size: 10px;
-    }
-
-    .ide-content {
-        min-height: auto;
-        position: relative;
-    }
-
-    .sidebar {
-    display: none;
-
-    /* 모바일에서는 화면 기준으로 고정 */
-    position: fixed;
-    z-index: 1200;
-
-    top: 70px;
-    left: 10px;
-    bottom: 15px;
-
-    width: 240px;
-    height: auto;
-
-    /* PC의 긴 높이 설정 해제 */
-    min-height: 0;
-    max-height: none;
-
-    overflow-y: auto;
-
-    border-radius: 12px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
-}
-
-    .sidebar.active {
-        display: block;
-    }
-
-    .editor-main {
-        padding: 0 22px;
-    }
-
     .editor-main section {
-        padding: 60px 0;
+        padding: 85px 0;
     }
 
     .hero-section {
-        min-height: 420px;
+        min-height: 550px;
     }
 
     .hero-section h1 {
-        font-size: 40px;
+        font-size: clamp(40px, 6vw, 65px);
     }
 
     .hero-section h2 {
-        font-size: 22px;
+        font-size: 28px;
     }
 
     .editor-main h2 {
-        font-size: 26px;
+        font-size: 32px;
     }
 
     .project-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     }
 
     .about-card {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 22px;
+        align-items: center;
+        flex-direction: row;
+        padding: 30px;
     }
 
     footer {
-        flex-direction: column;
-        gap: 5px;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+    }
+}
+
+
+/* =====================================
+   16. 넓은 PC 화면 (1025px 이상)
+===================================== */
+
+@media (min-width: 1025px) {
+
+    body {
+        padding: 0 35px;
     }
 
+    .sidebar {
+        width: 230px;
+    }
+
+    .editor-main {
+        padding: 0 65px;
+    }
 }
+
+
+/* =====================================
+   17. 접근성 설정
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -893,7 +880,11 @@ footer {
     }
 }
 
-/* 폼 입력 오류 메시지 */
+
+/* =====================================
+   18. 폼 입력 오류 메시지
+===================================== */
+
 .form-error {
     color: #e74c3c;
     font-size: 0.85rem;
@@ -901,7 +892,6 @@ footer {
     margin-bottom: 10px;
 }
 
-/* 오류가 있는 입력창 */
 .input-error {
     border: 1px solid #e74c3c;
 }
